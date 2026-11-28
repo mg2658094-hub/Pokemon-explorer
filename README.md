@@ -3,21 +3,17 @@
 A React-based web application to explore Pokémon, discover their types, and view their abilities and base statistics through a responsive card-based interface.
 
 <p align="center">
-  <a href="https://pokemonmg.netlify.app/">
-    <strong>Live Demo ↗</strong>
-  </a>
+  <a href="https://pokemonmg.netlify.app/"><strong>Live Demo ↗</strong></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-Build_Tool-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/API-Pok%C3%A9API-red" alt="PokéAPI" />
 </p>
 
 ---
-
-## Preview
-
-<p align="center">
-  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Vite-Build_Tool-646CFF?logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/API-Pok%C3%A9API-red" />
-</p>
 
 ## About
 
@@ -79,7 +75,7 @@ This project uses the public PokéAPI to retrieve Pokémon data.
 **Endpoint**
 
 ```http
-https://pokeapi.co/api/v2/pokemon?limit=124
+https://pokeapi.co/api/v2/pokemon?limit=900
 ```
 
 Each Pokémon's detailed information is retrieved from the API and rendered dynamically in the application.
@@ -136,7 +132,7 @@ Open the local URL provided in your terminal to access the application.
 The application is deployed using **Netlify**.
 
 **Live Application:**  
-https://pokemonmg.netlify.app/
+[https://pokemonmg.netlify.app/](https://pokemonmg.netlify.app/)
 
 ---
 

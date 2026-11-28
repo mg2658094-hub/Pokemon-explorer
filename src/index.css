@@ -1,0 +1,392 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Urbanist", sans-serif;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #f0fdfa, #fdf2f8);
+  color: #1e293b;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 5rem;
+  color: #312e81;
+  text-align: center;
+}
+
+p,
+span {
+  font-size: 1.6rem;
+}
+
+span {
+  font-weight: 700;
+}
+
+li {
+  list-style: none;
+}
+
+.container {
+  width: min(1400px, 92%);
+  margin: 0 auto;
+}
+header {
+  margin: 4rem 0 3rem;
+}
+
+header h1 {
+  letter-spacing: -0.2rem;
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+header h1::after {
+  content: "Pokédex";
+  display: block;
+  font-size: 1.6rem;
+  letter-spacing: 0.4rem;
+  color: #64748b;
+  margin-top: 1rem;
+}
+
+.pokemon-search {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+input[type="text"] {
+  width: min(100%, 45rem);
+  padding: 1.5rem 2rem;
+  font-size: 1.7rem;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 2px solid #c7d2fe;
+  border-radius: 1.5rem;
+  outline: none;
+  box-shadow: 0 5px 20px rgba(99, 102, 241, 0.08);
+  transition: 0.3s ease;
+}
+
+input[type="text"]::placeholder {
+  color: #94a3b8;
+}
+
+input[type="text"]:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+  padding-bottom: 5rem;
+}
+
+.pokemon-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 43rem;
+  padding: 2rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 2.2rem;
+
+  box-shadow: 0 1rem 3rem rgba(99, 102, 241, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pokemon-card::before {
+  content: "";
+  position: absolute;
+  top: -5rem;
+  left: -5rem;
+  width: 120%;
+  height: 24rem;
+
+  background: linear-gradient(135deg, #dbeafe, #ccfbf1, #ede9fe);
+
+  border-radius: 0 0 50% 50%;
+  transform: rotate(-8deg);
+  z-index: -1;
+
+  transition: transform 0.4s ease;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-0.8rem);
+  box-shadow: 0 2rem 4rem rgba(79, 70, 229, 0.16);
+}
+
+.pokemon-card:hover::before {
+  transform: rotate(0deg) scale(1.08);
+}
+
+figure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.pokemon-image {
+  width: 70%;
+  height: 17rem;
+  object-fit: contain;
+
+  filter: drop-shadow(0 1.5rem 1.5rem rgba(30, 41, 59, 0.15));
+
+  transition: transform 0.3s ease;
+}
+
+.pokemon-card:hover .pokemon-image {
+  transform: scale(1.08);
+}
+
+.pokemon-name {
+  margin-top: 2rem;
+  font-size: 2.8rem;
+  text-align: center;
+  color: #312e81;
+  text-transform: capitalize;
+  letter-spacing: 0.05rem;
+}
+
+.pokemon-highlight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1.8rem 0;
+}
+
+.pokemon-highlight p {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #ffffff;
+
+  border-radius: 50rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  letter-spacing: 0.05rem;
+
+  box-shadow: 0 0.5rem 1.5rem rgba(20, 184, 166, 0.2);
+}
+
+.pokemon-info {
+  text-align: center;
+  color: #334155;
+}
+
+.grid-three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: center;
+  margin: 2rem 0;
+  align-items: stretch;
+}
+
+.grid-three-cols > p,
+.grid-three-cols > div {
+  min-width: 0;
+  padding: 1.2rem 0.5rem;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+}
+
+.grid-three-cols p {
+  font-size: 1.5rem;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.grid-three-cols span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  color: #64748b;
+  text-transform: capitalize;
+}
+
+/* Experience / Attack / Ability */
+
+.grid-three-cols:nth-of-type(2) {
+  margin-top: 1rem;
+}
+
+.grid-three-cols > div p {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #4f46e5;
+  text-transform: capitalize;
+}
+.container > h1 {
+  margin: 5rem 0;
+}
+
+.no-pokemon {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem;
+  color: #64748b;
+  font-size: 2rem;
+}
+
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  h1 {
+    font-size: 4.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .pokemon-card {
+    min-height: 41rem;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 58%;
+  }
+
+  .container {
+    width: 94%;
+  }
+
+  header {
+    margin: 3rem 0 2.5rem;
+  }
+
+  header h1 {
+    font-size: 3.5rem;
+    letter-spacing: -0.1rem;
+  }
+
+  header h1::after {
+    font-size: 1.3rem;
+    letter-spacing: 0.3rem;
+  }
+
+  .pokemon-search {
+    margin-bottom: 2.5rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 1.3rem 1.5rem;
+    font-size: 1.6rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .pokemon-card {
+    max-width: 42rem;
+    margin: 0 auto;
+    min-height: auto;
+    padding: 2rem;
+  }
+
+  .pokemon-image {
+    height: 18rem;
+    width: 65%;
+  }
+
+  .pokemon-name {
+    font-size: 3rem;
+  }
+
+  .grid-three-cols {
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+  }
+
+  .grid-three-cols > p,
+  .grid-three-cols > div {
+    padding: 1rem 0.4rem;
+  }
+}
+
+@media (max-width: 380px) {
+  header h1 {
+    font-size: 3rem;
+  }
+
+  .pokemon-card {
+    padding: 1.5rem;
+  }
+
+  .pokemon-image {
+    height: 15rem;
+  }
+
+  .grid-three-cols {
+    gap: 0.5rem;
+  }
+
+  .grid-three-cols p {
+    font-size: 1.3rem;
+  }
+
+  .grid-three-cols span {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
